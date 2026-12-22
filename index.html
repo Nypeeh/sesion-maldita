@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sesión Maldita · Estación de Impresión y Mesa</title>
+<style>
+:root{
+  --bg:#160b0d; --paper:#f6ead0; --paper2:#fff7e4; --ink:#1d110a;
+  --red:#b3202a; --red2:#80121a; --gold:#e0a943; --muted:#614933;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Georgia',serif;background:radial-gradient(circle at top,#311016 0%,#14090b 68%);
+  color:var(--ink);min-height:100vh;padding-bottom:72px;
+}
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(22,11,13,0.95);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--gold);padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff4d8;}
+.brand b{font-family:'Impact','Arial Black',sans-serif;font-size:21px;letter-spacing:1px;color:var(--gold);}
+.brand small{display:block;font-size:11px;color:#e7d4ab;font-family:system-ui,sans-serif;}
+.support-btn{
+  background:transparent;color:#f6ead0;border:1.5px solid var(--gold);border-radius:999px;
+  padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;cursor:pointer;
+  transition:.15s;
+}
+.support-btn:hover{background:var(--gold);color:#160b0d;}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px;}
+.hero{
+  background:linear-gradient(135deg,#2d0b10,#170709);border:3px solid var(--gold);border-radius:20px;
+  overflow:hidden;display:grid;grid-template-columns:1.15fr 0.85fr;gap:0;box-shadow:0 18px 40px rgba(0,0,0,0.45);
+}
+@media(max-width:780px){.hero{grid-template-columns:1fr;}}
+.hero-copy{padding:26px 24px;color:#fff6e0;display:flex;flex-direction:column;justify-content:center;gap:12px;}
+.pill{display:inline-block;align-self:flex-start;background:var(--red);color:#fff7e2;padding:4px 12px;border-radius:999px;font-family:system-ui,sans-serif;font-size:12px;font-weight:800;letter-spacing:0.6px;}
+.hero-copy h1{font-family:'Impact','Arial Black',sans-serif;font-size:38px;line-height:1.03;color:var(--gold);letter-spacing:0.6px;}
+.hero-copy p{font-size:15px;line-height:1.5;color:#f3e4c3;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  background:var(--red);color:#fff7e2;border:2px solid #150d09;border-radius:12px;
+  padding:11px 16px;font-family:system-ui,sans-serif;font-weight:800;font-size:14px;cursor:pointer;
+  box-shadow:0 4px 0 #150d09;transition:.12s;
+}
+.btn:hover{transform:translateY(-1px);background:#c72531;}
+.btn.gold{background:var(--gold);color:#1a0e08;}
+.btn.gold:hover{background:#f0be5b;}
+.btn.dark{background:#261614;color:#f6ead0;border-color:var(--gold);}
+.hero-img img{width:100%;height:100%;object-fit:cover;min-height:220px;display:block;}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px;}
+.tab{
+  background:#281417;color:#f5e4be;border:2px solid #593b25;border-radius:12px;
+  padding:10px 16px;font-family:system-ui,sans-serif;font-weight:800;font-size:14px;cursor:pointer;
+}
+.tab.active{background:var(--paper);color:var(--ink);border-color:var(--gold);}
+
+.panel{display:none;background:var(--paper);border:3px solid var(--gold);border-radius:18px;padding:22px 20px;box-shadow:0 12px 28px rgba(0,0,0,0.35);}
+.panel.active{display:block;}
+.sec-title{font-family:'Impact','Arial Black',sans-serif;font-size:26px;color:var(--red2);letter-spacing:0.6px;margin-bottom:6px;}
+.sec-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.45;}
+
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;}
+.dl-card{
+  background:var(--paper2);border:2.5px solid var(--ink);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 4px 0 rgba(29,17,10,0.18);
+}
+.dl-card h3{font-size:17px;color:var(--ink);margin-bottom:4px;}
+.dl-card p{font-size:13.5px;color:var(--muted);line-height:1.4;}
+.dl-badge{display:inline-block;background:#1d110a;color:var(--gold);font-family:system-ui,sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px;}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;}
+.dl-row .btn{flex:1;padding:9px 12px;font-size:13px;}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.flt{background:#ebd8ae;border:2px solid var(--ink);border-radius:999px;padding:6px 13px;font-family:system-ui,sans-serif;font-weight:800;font-size:13px;cursor:pointer;}
+.flt.active{background:var(--red);color:#fff7e2;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;}
+.c-item{background:var(--paper2);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+.c-item img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;transition:.2s;}
+.c-item.blur img{filter:blur(16px) brightness(0.45);}
+.c-meta{padding:8px 10px;font-family:system-ui,sans-serif;}
+.c-meta b{font-size:13px;display:block;color:var(--ink);}
+.c-meta small{font-size:11.5px;color:var(--muted);}
+
+.tracker-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;}
+.tbox{background:var(--paper2);border:2.5px solid var(--ink);border-radius:14px;padding:14px;}
+.tbox h3{font-family:'Impact',sans-serif;font-size:20px;color:var(--red2);margin-bottom:8px;}
+.counter-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.cbtn{width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:var(--gold);font-weight:900;font-size:18px;cursor:pointer;}
+.cval{font-family:'Impact',sans-serif;font-size:26px;min-width:44px;text-align:center;}
+.players-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px;}
+.pcard{background:#fffdf6;border:2.5px solid var(--ink);border-radius:14px;padding:12px;}
+.pcard.mancha{background:#241418;color:#fff2d4;border-color:var(--red);}
+.pcard h4{font-size:16px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
+.alert-pill{background:var(--red);color:#fff;font-family:system-ui,sans-serif;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;}
+
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.rbox{background:var(--paper2);border:2.5px solid var(--ink);border-radius:14px;padding:16px;}
+.rbox h3{font-family:'Impact',sans-serif;font-size:20px;color:var(--red2);margin-bottom:8px;}
+.rbox li,.rbox p{font-size:14px;line-height:1.5;margin-bottom:6px;}
+.rbox ul,.rbox ol{padding-left:18px;}
+
+.footer{
+  max-width:1060px;margin:24px auto 0;padding:16px;text-align:center;color:#e7d4ab;
+  font-family:system-ui,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+}
+
+/* Modal (Onboarding, Card Zoom, Soporte) */
+.modal-bg{position:fixed;inset:0;background:rgba(12,5,7,0.82);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--paper);border:3px solid var(--gold);border-radius:18px;max-width:480px;width:100%;padding:22px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.6);}
+.modal h2{font-family:'Impact',sans-serif;font-size:26px;color:var(--red2);margin-bottom:8px;}
+.modal p{font-size:14.5px;line-height:1.5;color:var(--ink);margin-bottom:12px;}
+.m-close{position:absolute;top:12px;right:12px;background:#1d110a;color:var(--gold);border:none;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;}
+.step-dots{display:flex;gap:6px;margin-bottom:14px;}
+.sdot{height:6px;flex:1;border-radius:99px;background:#d6be8c;}
+.sdot.on{background:var(--red);}
+.help-card{background:var(--paper2);border:2px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13.5px;line-height:1.45;}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <b>SESIÓN MALDITA</b>
+      <small>Estación de Impresión · 50 Cartas + 3 Bonos (1933)</small>
+    </div>
+  </div>
+  <button class="support-btn" id="openSupportTop">💬 Soporte Rápido</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="pill">ACCESO COMPLETO · IMPRIME HOY, JUEGA ESTA NOCHE</span>
+      <h1>SESIÓN MALDITA</h1>
+      <p>Descarga en 1 clic tus <b>50 cartas ilustradas</b> (9 cartas por hoja en A4 o Carta + reverso), el <b>Manual de Reglas</b> y tus <b>3 Bonos de regalo</b>: Kit de Mesa Maldito, Guía de Impresión con Molde de Cajita y 10 Dibujos para Colorear.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="pdfs/sesion-maldita-50-cartas-A4.pdf" download>⬇️ Baraja 50 Cartas (A4)</a>
+        <a class="btn" href="pdfs/sesion-maldita-50-cartas-Carta.pdf" download>⬇️ Baraja 50 Cartas (Carta)</a>
+        <button class="btn dark" onclick="openTab('tracker')">🎲 Marcador Digital de Mesa</button>
+      </div>
+    </div>
+    <div class="hero-img"><img src="hero.jpg" alt="Sesión Maldita sobre la mesa"></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="pdfs" onclick="openTab('pdfs')">🖨️ Descargar PDFs (7)</button>
+    <button class="tab" data-tab="gallery" onclick="openTab('gallery')">🃏 Ver las 50 Cartas</button>
+    <button class="tab" data-tab="tracker" onclick="openTab('tracker')">🎲 Marcador de Mesa</button>
+    <button class="tab" data-tab="rules" onclick="openTab('rules')">📖 Manual Rápido</button>
+  </nav>
+
+  <section class="panel active" id="tab-pdfs">
+    <h2 class="sec-title">DESCARGA TUS ARCHIVOS LISTOS PARA IMPRIMIR</h2>
+    <p class="sec-sub">Configura tu impresora en <b>Escala 100% / Tamaño real</b> (sin ajustar a página) para que cada carta mida exactamente <b>63 × 88 mm</b>. Puedes imprimir en casa o llevar los PDFs a cualquier imprenta.</p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div>
+          <span class="dl-badge">JUEGO PRINCIPAL · 50 CARTAS + REVERSO</span>
+          <h3>Baraja Completa Sesión Maldita</h3>
+          <p>7 hojas: 6 hojas con las 50 cartas (9 por hoja, marcas de corte) + 1 hoja de reversos oficiales.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/sesion-maldita-50-cartas-A4.pdf" download>⬇️ PDF A4</a>
+          <a class="btn" href="pdfs/sesion-maldita-50-cartas-Carta.pdf" download>⬇️ PDF Carta</a>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div>
+          <span class="dl-badge">REGLAMENTO COMPLETO</span>
+          <h3>Manual de Reglas Ilustrado</h3>
+          <p>Preparación en 2 minutos, flujo de los 4 pasos del turno, mecánica de Tinta/Mancha y tabla de los 6 Héroes.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/sesion-maldita-manual-reglas-A4.pdf" download>⬇️ Descargar Manual (PDF)</a>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div>
+          <span class="dl-badge">BONO #1 · 12 PIEZAS</span>
+          <h3>Kit de Mesa Maldito</h3>
+          <p>24 fichas de Vida ♥, 24 Gotas de Tinta 💧, 6 Fichas individuales de Héroe, Tablero del Escenario, Marcador de Rollos y Guía de Turno.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/kit-de-mesa-maldito-A4.pdf" download>⬇️ PDF A4</a>
+          <a class="btn" href="pdfs/kit-de-mesa-maldito-Carta.pdf" download>⬇️ PDF Carta</a>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div>
+          <span class="dl-badge">BONO #2 · PASO A PASO + MOLDE</span>
+          <h3>Guía de Impresión y Molde de Cajita</h3>
+          <p>Qué papel usar (180–250g), recorte en 4 pasos, plastificado sin burbujas y molde plegable de la cajita porta-mazo.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/guia-impresion-y-molde-cajita-A4.pdf" download>⬇️ Descargar Guía + Molde</a>
+        </div>
+      </div>
+      <div class="dl-card">
+        <div>
+          <span class="dl-badge">BONO #3 · 10 LÁMINAS B&N</span>
+          <h3>Dibujos para Colorear</h3>
+          <p>10 láminas en línea negra limpia (Palomita, Galleta, Lili Linterna, Profesor Cuerda, Fósforo, Nina Ovillo, Bolotto, Abuela Carrusel, El Proyeccionista e Intermedio).</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/dibujos-para-colorear-A4.pdf" download>⬇️ Descargar 10 Láminas (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-gallery">
+    <h2 class="sec-title">CATÁLOGO COMPLETO DE LAS 50 CARTAS</h2>
+    <p class="sec-sub">Toca cualquier carta para ampliarla y leer su regla completa. Las <b>4 Cartas Selladas (47–50)</b> aparecen difuminadas para evitar spoilers hasta que decidas revelarlas.</p>
+    <div class="filters" id="catFilters"></div>
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-tracker">
+    <h2 class="sec-title">MARCADOR DIGITAL DE MESA (SIN FICHAS)</h2>
+    <p class="sec-sub">¿Quieres empezar a jugar apenas recortes las cartas? Lleva aquí la Vida (♥), las Gotas de Tinta (💧), el Rollo actual y la vida del Jefe con alertas automáticas de <b>Fase 2</b> y <b>Mancha</b>.</p>
+    <div class="tracker-top">
+      <div class="tbox">
+        <h3>🎞️ ROLLO ACTUAL</h3>
+        <div class="counter-row">
+          <button class="cbtn" onclick="setRollo(-1)">−</button>
+          <span class="cval" id="rolloVal">1</span>
+          <button class="cbtn" onclick="setRollo(1)">+</button>
+          <span id="rolloHint" style="font-size:13px;font-weight:700;color:#614933;">Rollo 1 · Primer Jefe</span>
+        </div>
+      </div>
+      <div class="tbox">
+        <h3>👹 VIDA DEL JEFE ACTIVO</h3>
+        <div class="counter-row">
+          <button class="cbtn" onclick="setBoss(-1)">−</button>
+          <span class="cval" id="bossVal">15</span>
+          <button class="cbtn" onclick="setBoss(1)">+</button>
+          <span id="bossPhase" style="font-size:13px;font-weight:700;color:#614933;">Fase 1</span>
+        </div>
+      </div>
+      <div class="tbox">
+        <h3>👥 AGREGAR HÉROE A LA MESA</h3>
+        <div class="counter-row">
+          <select id="heroPick" style="flex:1;padding:8px;border:2px solid #1d110a;border-radius:8px;font-weight:700;">
+            <option value="Palomita|6">Palomita (6 ♥)</option>
+            <option value="Galleta|9">Galleta (9 ♥)</option>
+            <option value="Lili Linterna|7">Lili Linterna (7 ♥)</option>
+            <option value="Profesor Cuerda|7">Profesor Cuerda (7 ♥)</option>
+            <option value="Fósforo|4">Fósforo (4 ♥)</option>
+            <option value="Nina Ovillo|7">Nina Ovillo (7 ♥)</option>
+          </select>
+          <button class="btn gold" style="padding:8px 12px;" onclick="addHero()">+ Sumar</button>
+        </div>
+      </div>
+    </div>
+    <div class="players-grid" id="playersGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-rules">
+    <h2 class="sec-title">MANUAL RÁPIDO · APRENDE EN 2 MINUTOS</h2>
+    <p class="sec-sub">Todo lo que necesitas para dirigir tu primera partida de Sesión Maldita sin pausas.</p>
+    <div class="rules-grid">
+      <div class="rbox">
+        <h3>1. PREPARACIÓN</h3>
+        <ol>
+          <li>Cada jugador elige <b>1 Héroe</b>, toma su Vida (♥) y <b>2 cartas de Acción</b>.</li>
+          <li>Aparten las <b>4 Cartas Selladas (47–50)</b> boca abajo sin leerlas.</li>
+          <li>Mezclen las 14 Criaturas y 6 Escenas para formar el <b>Mazo del Rollo</b>.</li>
+          <li>Reserven a <b>El Proyeccionista</b> para el Rollo 3. Elijan al azar 2 de los otros Jefes para los Rollos 1 y 2.</li>
+        </ol>
+      </div>
+      <div class="rbox">
+        <h3>2. TU TURNO EN 4 PASOS</h3>
+        <ol>
+          <li><b>Revela 1 carta del Rollo:</b> Criatura entra al Escenario; Escena aplica su efecto.</li>
+          <li><b>Actúa:</b> Ataca 1 vez con tu ✊, usa la habilidad de tu Héroe y juega hasta 1 Acción (roba 1 Acción si jugaste alguna).</li>
+          <li><b>Contraataque:</b> Cada Criatura viva y el Jefe te atacan.</li>
+          <li><b>Caída a Tinta:</b> Si llegas a 0 ♥, recibes <b>2 gotas de Tinta 💧</b> y vuelves con <b>3 ♥</b>.</li>
+        </ol>
+      </div>
+      <div class="rbox">
+        <h3>3. MANCHA Y VICTORIA</h3>
+        <ul>
+          <li><b>5 Gotas de Tinta:</b> Abre la <b>Carta 48</b>. ¡Te vuelves Mancha y juegas contra el grupo! Si te bajan a 3 gotas vuelves a ser Héroe.</li>
+          <li><b>Rollo 2:</b> Al vencer al 1º Jefe, abran la <b>Carta 47</b>.</li>
+          <li><b>Victoria:</b> Al vencer a El Proyeccionista en el Rollo 3, abran la <b>Carta 49</b>.</li>
+          <li><b>Derrota:</b> Si todos se vuelven Mancha, abran la <b>Carta 50</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Sesión Maldita · Acceso vitalicio para uso personal y familiar. Guarda este enlace en tus favoritos.</span>
+  <button class="support-btn" id="openSupportFooter">💬 ¿Necesitas ayuda? Soporte Rápido</button>
+</footer>
+
+<!-- Onboarding Modal (3 steps, localStorage) -->
+<div class="modal-bg" id="onbModal">
+  <div class="modal">
+    <button class="m-close" onclick="closeOnb()">✕</button>
+    <div class="step-dots"><div class="sdot on" id="sd1"></div><div class="sdot" id="sd2"></div><div class="sdot" id="sd3"></div></div>
+    <h2 id="onbTitle">¡Bienvenido a Sesión Maldita!</h2>
+    <p id="onbBody">En menos de 2 minutos tendrás tus 50 cartas listas para imprimir y jugar esta misma noche.</p>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;">
+      <button class="btn dark" onclick="closeOnb()">Omitir</button>
+      <button class="btn gold" id="onbNext" onclick="nextOnb()">Siguiente (1/3) →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Card Zoom Modal -->
+<div class="modal-bg" id="zoomModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-width:420px;text-align:center;">
+    <button class="m-close" onclick="document.getElementById('zoomModal').classList.remove('open')">✕</button>
+    <img id="zoomImg" src="" style="width:100%;max-height:62vh;object-fit:contain;border-radius:12px;border:3px solid #1d110a;margin-bottom:10px;">
+    <h2 id="zoomTitle" style="font-size:22px;"></h2>
+    <p id="zoomDesc" style="font-size:14px;margin-bottom:0;"></p>
+  </div>
+</div>
+
+<!-- Support Modal -->
+<div class="modal-bg" id="supportModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <button class="m-close" onclick="document.getElementById('supportModal').classList.remove('open')">✕</button>
+    <h2>💬 SOPORTE RÁPIDO · SESIÓN MALDITA</h2>
+    <p>¿Dudas con tu descarga, impresión o acceso? Aquí tienes soluciones en 10 segundos y ayuda directa:</p>
+    <div class="help-card"><b>1. ¿Qué formato elegir (A4 o Carta)?</b><br>En México, EE. UU. y Centroamérica usa <b>PDF Carta</b>. En Argentina, Chile, Colombia, Perú y España usa <b>PDF A4</b>. Imprime siempre en <b>Escala 100%</b>.</div>
+    <div class="help-card"><b>2. ¿No tengo impresora a color en casa?</b><br>Lleva los archivos en el celular o USB a cualquier papelería/imprenta y pide <i>«impresión láser color en cartulina u opalina 200–250g, escala 100%»</i>. Son solo 6 hojas para las 50 cartas.</div>
+    <div class="help-card"><b>3. ¿Perdiste tu enlace o necesitas ayuda humana?</b><br>Guarda esta página en favoritos (acceso de por vida). Si necesitas asistencia adicional con tu compra, responde directamente al correo de confirmación de tu pedido y te ayudamos de inmediato.</div>
+    <button class="btn gold" style="width:100%;" onclick="document.getElementById('supportModal').classList.remove('open')">¡Todo claro, volver al juego!</button>
+  </div>
+</div>
+
+<script>
+const CARDS = [{"n": 1, "name": "Palomita", "cat": "Héroes", "desc": "6 ♥ · 1 ✊ · CANTO: cura 2♥ a un héroe. ESTRIBILLO FINAL: todos curan 2♥ y quitan 1 gota.", "sealed": false}, {"n": 2, "name": "Galleta", "cat": "Héroes", "desc": "9 ♥ · 2 ✊ · GUARDAESPALDAS: recibe daño por un aliado. LADRIDO VALIENTE: nadie recibe daño.", "sealed": false}, {"n": 3, "name": "Lili Linterna", "cat": "Héroes", "desc": "7 ♥ · 2 ✊ · ILUMINAR: mira la 1ª carta del Rollo. HAZ DE LUZ: 4 de daño a una criatura.", "sealed": false}, {"n": 4, "name": "Profesor Cuerda", "cat": "Héroes", "desc": "7 ♥ · 1 ✊ · DAR CUERDA: ataca 2 veces y juega 2 Acciones. RESORTE SUELTO: ataca 3 veces más.", "sealed": false}, {"n": 5, "name": "Fósforo", "cat": "Héroes", "desc": "4 ♥ · 3 ✊ · INCENDIAR: 1 de daño a todas las criaturas. LLAMARADA: 6 de daño a un jefe.", "sealed": false}, {"n": 6, "name": "Nina Ovillo", "cat": "Héroes", "desc": "7 ♥ · 2 ✊ · ATAR: 1 criatura no ataca. NUDO CIEGO: el jefe no ataca hasta tu próximo turno.", "sealed": false}, {"n": 7, "name": "Bolotto", "cat": "Jefes", "desc": "5 ♥ × jugadores · 2 ✊ · FASE 2: su ataque pasa a ser 3 ✊.", "sealed": false}, {"n": 8, "name": "Maestro Sin Rostro", "cat": "Jefes", "desc": "4 ♥ × jugadores · 2 ✊ · FASE 2: también ataca al héroe a su izquierda.", "sealed": false}, {"n": 9, "name": "Abuela Carrusel", "cat": "Jefes", "desc": "5 ♥ × jugadores · 2 ✊ · FASE 2: ataca 2 veces cada turno.", "sealed": false}, {"n": 10, "name": "El Proyeccionista", "cat": "Jefes", "desc": "7 ♥ × jugadores · 2 ✊ · JEFE FINAL · FASE 2: ataque 3 ✊ y entra 1 Criatura cada ronda.", "sealed": false}, {"n": 11, "name": "Los Sonrientes", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · Nunca dejan de sonreír.", "sealed": false}, {"n": 12, "name": "Conejo de la Chistera", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · SORPRESA: al entrar, revela 1 carta más.", "sealed": false}, {"n": 13, "name": "Flor Dentuda", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · RAÍCES: antes de atacar, cura 1 ♥.", "sealed": false}, {"n": 14, "name": "Nube Llorona", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · TORMENTA: te ataca a ti y al héroe a tu izquierda.", "sealed": false}, {"n": 15, "name": "Tetera Hirviente", "cat": "Criaturas", "desc": "3 ♥ · 2 ✊ · ¡Cuidado: está hirviendo!", "sealed": false}, {"n": 16, "name": "Reloj Sin Agujas", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · TIC-TAC: mientras esté en escena, nadie roba Acciones.", "sealed": false}, {"n": 17, "name": "Luna Hambrienta", "cat": "Criaturas", "desc": "5 ♥ · 2 ✊ · Ya se comió todas las estrellas.", "sealed": false}, {"n": 18, "name": "Fantasma de Sábana", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · ATRAVIESA: solo lo hieren Acciones y habilidades.", "sealed": false}, {"n": 19, "name": "Silla Chillona", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · CHIRRIDO: al entrar, todos descartan 1 Acción.", "sealed": false}, {"n": 20, "name": "Micrófono Chillón", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · ACOPLAMIENTO: nadie puede curarse mientras esté en mesa.", "sealed": false}, {"n": 21, "name": "Mariposa de Tinta", "cat": "Criaturas", "desc": "2 ♥ · 2 ✊ · MANCHA: al causarte daño, ganas 1 gota de Tinta.", "sealed": false}, {"n": 22, "name": "Sombrero Voraz", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · TRUCO: al derrotarlo, revela la 1ª carta del Rollo.", "sealed": false}, {"n": 23, "name": "Títere Sin Hilos", "cat": "Criaturas", "desc": "3 ♥ · 2 ✊ · IMITACIÓN: copia el ataque de la otra criatura más fuerte.", "sealed": false}, {"n": 24, "name": "Ojo de la Cabina", "cat": "Criaturas", "desc": "4 ♥ · 2 ✊ · VIGILANCIA: si atacas al Jefe antes de derrotarlo, contraataca.", "sealed": false}, {"n": 25, "name": "Intermedio", "cat": "Escenas", "desc": "Todos los héroes se curan 2 ♥.", "sealed": false}, {"n": 26, "name": "Cinta Rayada", "cat": "Escenas", "desc": "Revela 1 carta más del Rollo ahora.", "sealed": false}, {"n": 27, "name": "Cine Mudo", "cat": "Escenas", "desc": "¡Hasta tu próximo turno nadie habla! Quien hable gana 1 gota.", "sealed": false}, {"n": 28, "name": "Cambio de Rollo", "cat": "Escenas", "desc": "Baraja el descarte de Escenas y elige qué héroe toma el siguiente turno.", "sealed": false}, {"n": 29, "name": "Apagón", "cat": "Escenas", "desc": "En este turno no puedes atacar. Lili Linterna lo ignora.", "sealed": false}, {"n": 30, "name": "Créditos Falsos", "cat": "Escenas", "desc": "En este turno, las criaturas te atacan 2 veces.", "sealed": false}, {"n": 31, "name": "Puño Elástico", "cat": "Acciones", "desc": "Causa 3 de daño directo.", "sealed": false}, {"n": 32, "name": "Martillo de Juguete", "cat": "Acciones", "desc": "Causa 3 de daño directo.", "sealed": false}, {"n": 33, "name": "Foco Cegador", "cat": "Acciones", "desc": "Una criatura o jefe no ataca hasta tu próximo turno.", "sealed": false}, {"n": 34, "name": "Borrador Mágico", "cat": "Acciones", "desc": "Quita 2 gotas de Tinta a cualquier héroe.", "sealed": false}, {"n": 35, "name": "Palomitas Calientes", "cat": "Acciones", "desc": "Un héroe recupera 3 ♥.", "sealed": false}, {"n": 36, "name": "Tijera de Edición", "cat": "Acciones", "desc": "Descarta 1 Escena activa o cancela la carta recién revelada.", "sealed": false}, {"n": 37, "name": "Boleto VIP", "cat": "Acciones", "desc": "Roba 2 cartas de Acción y dale 1 a otro héroe.", "sealed": false}, {"n": 38, "name": "Guante Gigante", "cat": "Acciones", "desc": "Causa 2 de daño a todas las criaturas del Escenario.", "sealed": false}, {"n": 39, "name": "Trampilla del Escenario", "cat": "Acciones", "desc": "Envía 1 criatura al fondo del Rollo sin activar su efecto.", "sealed": false}, {"n": 40, "name": "Refresco Espumoso", "cat": "Acciones", "desc": "Todos los héroes recuperan 1 ♥ y quitan 1 gota de Tinta.", "sealed": false}, {"n": 41, "name": "Claqueta de Toma 2", "cat": "Acciones", "desc": "Repite tu ataque o la última Acción jugada en este turno.", "sealed": false}, {"n": 42, "name": "Cortina de Terciopelo", "cat": "Acciones", "desc": "Bloquea todo el daño que recibiría un héroe hasta tu próximo turno.", "sealed": false}, {"n": 43, "name": "Rollo de Repuesto", "cat": "Acciones", "desc": "Mira las 3 primeras cartas del Rollo y ordénalas a tu gusto.", "sealed": false}, {"n": 44, "name": "Bocina de Caricatura", "cat": "Acciones", "desc": "Causa 4 de daño a un Jefe (5 si está en Fase 2).", "sealed": false}, {"n": 45, "name": "Espejo de Camerino", "cat": "Acciones", "desc": "Refleja el próximo ataque de una criatura contra ella misma.", "sealed": false}, {"n": 46, "name": "Linterna de Emergencia", "cat": "Acciones", "desc": "Anula Apagón o Cine Mudo y causa 2 de daño a una criatura.", "sealed": false}, {"n": 47, "name": "Sellada 47 · No leas hasta el Rollo 2", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡EL PROYECTOR SE CALENTÓ! Toda criatura tiene +1 ♥. Cada héroe roba 1 Acción.", "sealed": true}, {"n": 48, "name": "Sellada 48 · Lee si alguien se vuelve Mancha", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡ERES UNA MANCHA! Juegas por la Tinta. Con 3 gotas vuelves a ser héroe.", "sealed": true}, {"n": 49, "name": "Sellada 49 · Lee al caer El Proyeccionista", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡VICTORIA! Las luces se encienden... pero el dibujo continúa con ustedes adentro.", "sealed": true}, {"n": 50, "name": "Sellada 50 · Lee si la Tinta gana", "cat": "Selladas", "desc": "⚠️ Spoiler: ¿FIN? Un nuevo dibujo comienza protagonizado por ustedes.", "sealed": true}];
+let curCat = 'Todas';
+const revealed = new Set();
+
+function openTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+id));
+}
+
+function renderFilters(){
+  const cats = ['Todas','Héroes','Jefes','Criaturas','Escenas','Acciones','Selladas'];
+  document.getElementById('catFilters').innerHTML = cats.map(c=>
+    `<button class="flt ${c===curCat?'active':''}" onclick="curCat='${c}';renderFilters();renderCards();">${c}</button>`
+  ).join('');
+}
+
+function renderCards(){
+  const list = curCat==='Todas' ? CARDS : CARDS.filter(c=>c.cat===curCat);
+  document.getElementById('cardGrid').innerHTML = list.map(c=>{
+    const isBlur = c.sealed && !revealed.has(c.n);
+    const num = String(c.n).padStart(2,'0');
+    return `<div class="c-item ${isBlur?'blur':''}" onclick="clickCard(${c.n})">
+      <img src="cards/card_${num}.jpg" loading="lazy" alt="${c.name}">
+      <div class="c-meta"><b>#${num} · ${c.name}</b><small>${isBlur?'🔒 Toca para revelar spoiler':c.cat}</small></div>
+    </div>`;
+  }).join('');
+}
+
+function clickCard(n){
+  const c = CARDS.find(x=>x.n===n);
+  if(c.sealed && !revealed.has(n)){
+    revealed.add(n);
+    renderCards();
+  }
+  const num = String(n).padStart(2,'0');
+  document.getElementById('zoomImg').src = `cards/card_${num}.jpg`;
+  document.getElementById('zoomTitle').textContent = `#${num} · ${c.name} (${c.cat})`;
+  document.getElementById('zoomDesc').textContent = c.desc;
+  document.getElementById('zoomModal').classList.add('open');
+}
+
+// Digital table tracker
+let rollo = 1, bossHp = 15, bossMax = 15;
+let players = [
+  {name:'Palomita', hp:6, max:6, ink:0},
+  {name:'Galleta', hp:9, max:9, ink:0},
+];
+function setRollo(d){
+  rollo = Math.max(1, Math.min(3, rollo+d));
+  document.getElementById('rolloVal').textContent = rollo;
+  const hints = {1:'Rollo 1 · Primer Jefe', 2:'Rollo 2 · ¡Abre la Carta Sellada 47!', 3:'Rollo 3 · ¡Entra El Proyeccionista!'};
+  document.getElementById('rolloHint').textContent = hints[rollo];
+}
+function setBoss(d){
+  bossHp = Math.max(0, bossHp+d);
+  if(bossHp > bossMax) bossMax = bossHp;
+  document.getElementById('bossVal').textContent = bossHp;
+  document.getElementById('bossPhase').textContent = bossHp===0 ? '🏆 ¡JEFE DERROTADO!' : (bossHp <= Math.floor(bossMax/2) ? '🔥 FASE 2 ACTIVA' : 'Fase 1');
+}
+function addHero(){
+  if(players.length >= 6) return;
+  const [name, hp] = document.getElementById('heroPick').value.split('|');
+  players.push({name, hp:+hp, max:+hp, ink:0});
+  renderPlayers();
+}
+function updP(i, field, d){
+  const p = players[i];
+  if(field==='hp') p.hp = Math.max(0, Math.min(p.max, p.hp+d));
+  if(field==='ink') p.ink = Math.max(0, Math.min(5, p.ink+d));
+  renderPlayers();
+}
+function remP(i){ players.splice(i,1); renderPlayers(); }
+function renderPlayers(){
+  document.getElementById('playersGrid').innerHTML = players.map((p,i)=>{
+    const mancha = p.ink >= 5;
+    return `<div class="pcard ${mancha?'mancha':''}">
+      <h4><span>${p.name} ${mancha?'<span class="alert-pill">🖤 MANCHA (Carta 48)</span>':''}</span>
+      <button onclick="remP(${i})" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:900;">✕</button></h4>
+      <div class="counter-row"><span>♥ Vida:</span><button class="cbtn" onclick="updP(${i},'hp',-1)">−</button><span class="cval">${p.hp}/${p.max}</span><button class="cbtn" onclick="updP(${i},'hp',1)">+</button></div>
+      <div class="counter-row"><span>💧 Tinta:</span><button class="cbtn" onclick="updP(${i},'ink',-1)">−</button><span class="cval">${p.ink}/5</span><button class="cbtn" onclick="updP(${i},'ink',1)">+</button></div>
+    </div>`;
+  }).join('');
+}
+
+// 3-step micro-onboarding
+const ONB = [
+  {t:'Paso 1 · Descarga en 1 clic (A4 o Carta)', b:'Elige el tamaño de hoja de tu país y descarga la baraja de 50 cartas (9 por hoja). Imprime siempre a Escala 100%.'},
+  {t:'Paso 2 · Aparta las 4 Cartas Selladas', b:'Al recortar, separa las cartas 47, 48, 49 y 50 boca abajo sin leerlas: contienen los giros secretos de la partida.'},
+  {t:'Paso 3 · ¡Juega hoy mismo!', b:'Usa el Kit de Mesa Maldito impreso o nuestro Marcador Digital de Mesa incluido aquí para llevar Vida ♥, Tinta 💧 y Rollos en 1 toque.'}
+];
+let onbStep = 0;
+function showOnb(){
+  document.getElementById('onbTitle').textContent = ONB[onbStep].t;
+  document.getElementById('onbBody').textContent = ONB[onbStep].b;
+  [1,2,3].forEach(k=>document.getElementById('sd'+k).classList.toggle('on', k<=onbStep+1));
+  document.getElementById('onbNext').textContent = onbStep<2 ? `Siguiente (${onbStep+1}/3) →` : '¡Entendido, a jugar!';
+  document.getElementById('onbModal').classList.add('open');
+}
+function nextOnb(){ if(onbStep<2){ onbStep++; showOnb(); } else closeOnb(); }
+function closeOnb(){ localStorage.setItem('sm_onb_done','1'); document.getElementById('onbModal').classList.remove('open'); }
+
+['openSupportTop','openSupportFooter'].forEach(id=>{
+  document.getElementById(id).addEventListener('click', ()=>document.getElementById('supportModal').classList.add('open'));
+});
+
+renderFilters(); renderCards(); renderPlayers();
+if(!localStorage.getItem('sm_onb_done')) showOnb();
+if(location.hash==='#soporte') document.getElementById('supportModal').classList.add('open');
+</script>
+</body></html>
