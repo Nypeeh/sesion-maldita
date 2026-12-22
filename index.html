@@ -71,6 +71,18 @@ body{
 .dl-card h3{font-size:17px;color:var(--ink);margin-bottom:4px;}
 .dl-card p{font-size:13.5px;color:var(--muted);line-height:1.4;}
 .dl-badge{display:inline-block;background:#1d110a;color:var(--gold);font-family:system-ui,sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:6px;}
+.dl-card.extra{
+  background:linear-gradient(180deg,#fff9ea,#f8e8c1);border:2.5px solid #9e1b26;
+  box-shadow:0 4px 0 rgba(158,27,38,0.22);
+}
+.dl-badge.gold{background:#9e1b26;color:#f5d07a;}
+.extras-banner{
+  margin:24px 0 14px;padding:14px 16px;border-radius:14px;
+  background:linear-gradient(135deg,#2b090e,#5e101a);color:#fff7e2;
+  border:2.5px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.extras-banner h3{font-family:'Impact','Arial Black',sans-serif;font-size:22px;color:var(--gold);letter-spacing:0.6px;}
+.extras-banner p{font-size:13.5px;color:#f6e6c5;margin-top:2px;}
 .dl-row{display:flex;gap:8px;flex-wrap:wrap;}
 .dl-row .btn{flex:1;padding:9px 12px;font-size:13px;}
 
@@ -126,7 +138,7 @@ body{
   <div class="brand">
     <div>
       <b>SESIÓN MALDITA</b>
-      <small>Estación de Impresión · 50 Cartas + 3 Bonos (1933)</small>
+      <small>Estación de Impresión · 50 Cartas + 3 Bonos + 4 Extras (1933)</small>
     </div>
   </div>
   <button class="support-btn" id="openSupportTop">💬 Soporte Rápido</button>
@@ -135,21 +147,21 @@ body{
 <main class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <span class="pill">ACCESO COMPLETO · IMPRIME HOY, JUEGA ESTA NOCHE</span>
+      <span class="pill">ACCESO COMPLETO UNIFICADO · IMPRIME HOY, JUEGA ESTA NOCHE</span>
       <h1>SESIÓN MALDITA</h1>
-      <p>Descarga en 1 clic tus <b>50 cartas ilustradas</b> (9 cartas por hoja en A4 o Carta + reverso), el <b>Manual de Reglas</b> y tus <b>3 Bonos de regalo</b>: Kit de Mesa Maldito, Guía de Impresión con Molde de Cajita y 10 Dibujos para Colorear.</p>
+      <p>Descarga en 1 clic tus <b>50 cartas ilustradas</b> (A4 o Carta + reverso), el <b>Manual de Reglas</b>, tus <b>3 Bonos de regalo</b> y los <b>4 Extras especiales incluidos</b>: <i>Kit Noche de Cine</i>, <i>Expansión Rollo Prohibido (18 cartas + Madame Tinta)</i>, <i>Modo Solo y Pareja</i> y <i>Versión Económica B&amp;N</i>.</p>
       <div class="hero-actions">
         <a class="btn gold" href="pdfs/sesion-maldita-50-cartas-A4.pdf" download>⬇️ Baraja 50 Cartas (A4)</a>
         <a class="btn" href="pdfs/sesion-maldita-50-cartas-Carta.pdf" download>⬇️ Baraja 50 Cartas (Carta)</a>
-        <button class="btn dark" onclick="openTab('tracker')">🎲 Marcador Digital de Mesa</button>
+        <a class="btn dark" href="#extras-incluidos" onclick="openTab('pdfs')">🎁 Ver los 4 Extras Incluidos</a>
       </div>
     </div>
     <div class="hero-img"><img src="hero.jpg" alt="Sesión Maldita sobre la mesa"></div>
   </section>
 
   <nav class="tabs">
-    <button class="tab active" data-tab="pdfs" onclick="openTab('pdfs')">🖨️ Descargar PDFs (7)</button>
-    <button class="tab" data-tab="gallery" onclick="openTab('gallery')">🃏 Ver las 50 Cartas</button>
+    <button class="tab active" data-tab="pdfs" onclick="openTab('pdfs')">🖨️ Descargar PDFs (15)</button>
+    <button class="tab" data-tab="gallery" onclick="openTab('gallery')">🃏 Ver las 69 Cartas</button>
     <button class="tab" data-tab="tracker" onclick="openTab('tracker')">🎲 Marcador de Mesa</button>
     <button class="tab" data-tab="rules" onclick="openTab('rules')">📖 Manual Rápido</button>
   </nav>
@@ -211,11 +223,66 @@ body{
         </div>
       </div>
     </div>
+
+    <div class="extras-banner" id="extras-incluidos">
+      <div>
+        <h3>🎁 4 EXTRAS ESPECIALES YA INCLUIDOS EN TU ACCESO</h3>
+        <p>Descarga sin costo adicional los 4 extras temáticos en formato <b>A4</b> y <b>Carta</b>, listos para imprimir hoy mismo.</p>
+      </div>
+      <span class="pill" style="background:var(--gold);color:#1a0e08;">PLAN COMPLETO UNIFICADO</span>
+    </div>
+
+    <div class="dl-grid">
+      <div class="dl-card extra">
+        <div>
+          <span class="dl-badge gold">EXTRA #1 · 12 PÁGINAS IMPRIMIBLES</span>
+          <h3>Kit Noche de Cine</h3>
+          <p>Invitaciones oficiales, 8 entradas VIP de cine, banderines «SESIÓN MALDITA», colgante de puerta, posavasos, <b>6 máscaras tamaño real de los héroes</b> y molde de <b>caja de palomitas retro</b>.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/kit-noche-de-cine-A4.pdf" download>⬇️ PDF A4</a>
+          <a class="btn" href="pdfs/kit-noche-de-cine-Carta.pdf" download>⬇️ PDF Carta</a>
+        </div>
+      </div>
+      <div class="dl-card extra">
+        <div>
+          <span class="dl-badge gold">EXTRA #2 · 18 CARTAS NUEVAS + JEFA</span>
+          <h3>Expansión Rollo Prohibido + Madame Tinta</h3>
+          <p>La jefa <b>Madame Tinta</b> + 18 cartas inéditas (6 Criaturas, 4 Escenas, 6 Acciones, 2 Selladas) + tarjeta de reglas rápidas y reverso oficial idéntico al mazo base (9 cartas/hoja, 63×88 mm).</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/expansion-rollo-prohibido-A4.pdf" download>⬇️ PDF A4</a>
+          <a class="btn" href="pdfs/expansion-rollo-prohibido-Carta.pdf" download>⬇️ PDF Carta</a>
+        </div>
+      </div>
+      <div class="dl-card extra">
+        <div>
+          <span class="dl-badge gold">EXTRA #3 · GUÍA ILUSTRADA (4 PÁGINAS)</span>
+          <h3>Modo Solo y Pareja</h3>
+          <p>Reglas completas para jugar solo (<i>Dúo Controlado</i> y <i>Héroe Solitario</i>) y en pareja (2 jugadores), sinergia Choque de Guantes, 3 dificultades, campaña de 3 noches, bitácora y 2 tarjetas de bolsillo.</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/modo-solo-y-pareja-A4.pdf" download>⬇️ PDF A4</a>
+          <a class="btn" href="pdfs/modo-solo-y-pareja-Carta.pdf" download>⬇️ PDF Carta</a>
+        </div>
+      </div>
+      <div class="dl-card extra">
+        <div>
+          <span class="dl-badge gold">EXTRA #4 · AHORRA HASTA 75% DE TINTA</span>
+          <h3>Versión Económica en Blanco y Negro</h3>
+          <p>Las 50 cartas base + reverso ligero en blanco y negro de alto contraste sobre fondo limpio para imprimir en casa cuidando tu cartucho sin perder legibilidad (9 cartas/hoja, 63×88 mm).</p>
+        </div>
+        <div class="dl-row">
+          <a class="btn gold" href="pdfs/sesion-maldita-50-cartas-economica-BN-A4.pdf" download>⬇️ PDF A4 (B&amp;N)</a>
+          <a class="btn" href="pdfs/sesion-maldita-50-cartas-economica-BN-Carta.pdf" download>⬇️ PDF Carta (B&amp;N)</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="panel" id="tab-gallery">
-    <h2 class="sec-title">CATÁLOGO COMPLETO DE LAS 50 CARTAS</h2>
-    <p class="sec-sub">Toca cualquier carta para ampliarla y leer su regla completa. Las <b>4 Cartas Selladas (47–50)</b> aparecen difuminadas para evitar spoilers hasta que decidas revelarlas.</p>
+    <h2 class="sec-title">CATÁLOGO COMPLETO · 50 CARTAS BASE + 19 EXPANSIÓN ROLLO PROHIBIDO</h2>
+    <p class="sec-sub">Toca cualquier carta para ampliarla y leer su regla completa. Las <b>Cartas Selladas (47–50 y E18–E19)</b> aparecen difuminadas para evitar spoilers hasta que decidas revelarlas.</p>
     <div class="filters" id="catFilters"></div>
     <div class="card-grid" id="cardGrid"></div>
   </section>
@@ -331,7 +398,7 @@ body{
     <h2>💬 SOPORTE RÁPIDO · SESIÓN MALDITA</h2>
     <p>¿Dudas con tu descarga, impresión o acceso? Aquí tienes soluciones en 10 segundos y ayuda directa:</p>
     <div class="help-card"><b>1. ¿Qué formato elegir (A4 o Carta)?</b><br>En México, EE. UU. y Centroamérica usa <b>PDF Carta</b>. En Argentina, Chile, Colombia, Perú y España usa <b>PDF A4</b>. Imprime siempre en <b>Escala 100%</b>.</div>
-    <div class="help-card"><b>2. ¿No tengo impresora a color en casa?</b><br>Lleva los archivos en el celular o USB a cualquier papelería/imprenta y pide <i>«impresión láser color en cartulina u opalina 200–250g, escala 100%»</i>. Son solo 6 hojas para las 50 cartas.</div>
+    <div class="help-card"><b>2. ¿No tengo impresora a color en casa?</b><br>Tienes dos opciones súper fáciles: descarga la <b>Versión Económica en Blanco y Negro</b> (en la sección de <i>4 Extras Incluidos</i>, ahorra hasta 75% de tinta en cualquier impresora casera) o lleva los PDFs a color a una papelería pidiendo <i>«impresión láser color en cartulina u opalina 200–250g, escala 100%»</i>.</div>
     <div class="help-card"><b>3. ¿Perdiste tu enlace o necesitas ayuda humana?</b><br>Guarda esta página en favoritos (acceso de por vida). Si necesitas asistencia adicional con tu compra, responde directamente al correo de confirmación de tu pedido y te ayudamos de inmediato.</div>
     <button class="btn gold" style="width:100%;" onclick="document.getElementById('supportModal').classList.remove('open')">¡Todo claro, volver al juego!</button>
   </div>
@@ -339,6 +406,31 @@ body{
 
 <script>
 const CARDS = [{"n": 1, "name": "Palomita", "cat": "Héroes", "desc": "6 ♥ · 1 ✊ · CANTO: cura 2♥ a un héroe. ESTRIBILLO FINAL: todos curan 2♥ y quitan 1 gota.", "sealed": false}, {"n": 2, "name": "Galleta", "cat": "Héroes", "desc": "9 ♥ · 2 ✊ · GUARDAESPALDAS: recibe daño por un aliado. LADRIDO VALIENTE: nadie recibe daño.", "sealed": false}, {"n": 3, "name": "Lili Linterna", "cat": "Héroes", "desc": "7 ♥ · 2 ✊ · ILUMINAR: mira la 1ª carta del Rollo. HAZ DE LUZ: 4 de daño a una criatura.", "sealed": false}, {"n": 4, "name": "Profesor Cuerda", "cat": "Héroes", "desc": "7 ♥ · 1 ✊ · DAR CUERDA: ataca 2 veces y juega 2 Acciones. RESORTE SUELTO: ataca 3 veces más.", "sealed": false}, {"n": 5, "name": "Fósforo", "cat": "Héroes", "desc": "4 ♥ · 3 ✊ · INCENDIAR: 1 de daño a todas las criaturas. LLAMARADA: 6 de daño a un jefe.", "sealed": false}, {"n": 6, "name": "Nina Ovillo", "cat": "Héroes", "desc": "7 ♥ · 2 ✊ · ATAR: 1 criatura no ataca. NUDO CIEGO: el jefe no ataca hasta tu próximo turno.", "sealed": false}, {"n": 7, "name": "Bolotto", "cat": "Jefes", "desc": "5 ♥ × jugadores · 2 ✊ · FASE 2: su ataque pasa a ser 3 ✊.", "sealed": false}, {"n": 8, "name": "Maestro Sin Rostro", "cat": "Jefes", "desc": "4 ♥ × jugadores · 2 ✊ · FASE 2: también ataca al héroe a su izquierda.", "sealed": false}, {"n": 9, "name": "Abuela Carrusel", "cat": "Jefes", "desc": "5 ♥ × jugadores · 2 ✊ · FASE 2: ataca 2 veces cada turno.", "sealed": false}, {"n": 10, "name": "El Proyeccionista", "cat": "Jefes", "desc": "7 ♥ × jugadores · 2 ✊ · JEFE FINAL · FASE 2: ataque 3 ✊ y entra 1 Criatura cada ronda.", "sealed": false}, {"n": 11, "name": "Los Sonrientes", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · Nunca dejan de sonreír.", "sealed": false}, {"n": 12, "name": "Conejo de la Chistera", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · SORPRESA: al entrar, revela 1 carta más.", "sealed": false}, {"n": 13, "name": "Flor Dentuda", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · RAÍCES: antes de atacar, cura 1 ♥.", "sealed": false}, {"n": 14, "name": "Nube Llorona", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · TORMENTA: te ataca a ti y al héroe a tu izquierda.", "sealed": false}, {"n": 15, "name": "Tetera Hirviente", "cat": "Criaturas", "desc": "3 ♥ · 2 ✊ · ¡Cuidado: está hirviendo!", "sealed": false}, {"n": 16, "name": "Reloj Sin Agujas", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · TIC-TAC: mientras esté en escena, nadie roba Acciones.", "sealed": false}, {"n": 17, "name": "Luna Hambrienta", "cat": "Criaturas", "desc": "5 ♥ · 2 ✊ · Ya se comió todas las estrellas.", "sealed": false}, {"n": 18, "name": "Fantasma de Sábana", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · ATRAVIESA: solo lo hieren Acciones y habilidades.", "sealed": false}, {"n": 19, "name": "Silla Chillona", "cat": "Criaturas", "desc": "2 ♥ · 1 ✊ · CHIRRIDO: al entrar, todos descartan 1 Acción.", "sealed": false}, {"n": 20, "name": "Micrófono Chillón", "cat": "Criaturas", "desc": "3 ♥ · 1 ✊ · ACOPLAMIENTO: nadie puede curarse mientras esté en mesa.", "sealed": false}, {"n": 21, "name": "Mariposa de Tinta", "cat": "Criaturas", "desc": "2 ♥ · 2 ✊ · MANCHA: al causarte daño, ganas 1 gota de Tinta.", "sealed": false}, {"n": 22, "name": "Sombrero Voraz", "cat": "Criaturas", "desc": "4 ♥ · 1 ✊ · TRUCO: al derrotarlo, revela la 1ª carta del Rollo.", "sealed": false}, {"n": 23, "name": "Títere Sin Hilos", "cat": "Criaturas", "desc": "3 ♥ · 2 ✊ · IMITACIÓN: copia el ataque de la otra criatura más fuerte.", "sealed": false}, {"n": 24, "name": "Ojo de la Cabina", "cat": "Criaturas", "desc": "4 ♥ · 2 ✊ · VIGILANCIA: si atacas al Jefe antes de derrotarlo, contraataca.", "sealed": false}, {"n": 25, "name": "Intermedio", "cat": "Escenas", "desc": "Todos los héroes se curan 2 ♥.", "sealed": false}, {"n": 26, "name": "Cinta Rayada", "cat": "Escenas", "desc": "Revela 1 carta más del Rollo ahora.", "sealed": false}, {"n": 27, "name": "Cine Mudo", "cat": "Escenas", "desc": "¡Hasta tu próximo turno nadie habla! Quien hable gana 1 gota.", "sealed": false}, {"n": 28, "name": "Cambio de Rollo", "cat": "Escenas", "desc": "Baraja el descarte de Escenas y elige qué héroe toma el siguiente turno.", "sealed": false}, {"n": 29, "name": "Apagón", "cat": "Escenas", "desc": "En este turno no puedes atacar. Lili Linterna lo ignora.", "sealed": false}, {"n": 30, "name": "Créditos Falsos", "cat": "Escenas", "desc": "En este turno, las criaturas te atacan 2 veces.", "sealed": false}, {"n": 31, "name": "Puño Elástico", "cat": "Acciones", "desc": "Causa 3 de daño directo.", "sealed": false}, {"n": 32, "name": "Martillo de Juguete", "cat": "Acciones", "desc": "Causa 3 de daño directo.", "sealed": false}, {"n": 33, "name": "Foco Cegador", "cat": "Acciones", "desc": "Una criatura o jefe no ataca hasta tu próximo turno.", "sealed": false}, {"n": 34, "name": "Borrador Mágico", "cat": "Acciones", "desc": "Quita 2 gotas de Tinta a cualquier héroe.", "sealed": false}, {"n": 35, "name": "Palomitas Calientes", "cat": "Acciones", "desc": "Un héroe recupera 3 ♥.", "sealed": false}, {"n": 36, "name": "Tijera de Edición", "cat": "Acciones", "desc": "Descarta 1 Escena activa o cancela la carta recién revelada.", "sealed": false}, {"n": 37, "name": "Boleto VIP", "cat": "Acciones", "desc": "Roba 2 cartas de Acción y dale 1 a otro héroe.", "sealed": false}, {"n": 38, "name": "Guante Gigante", "cat": "Acciones", "desc": "Causa 2 de daño a todas las criaturas del Escenario.", "sealed": false}, {"n": 39, "name": "Trampilla del Escenario", "cat": "Acciones", "desc": "Envía 1 criatura al fondo del Rollo sin activar su efecto.", "sealed": false}, {"n": 40, "name": "Refresco Espumoso", "cat": "Acciones", "desc": "Todos los héroes recuperan 1 ♥ y quitan 1 gota de Tinta.", "sealed": false}, {"n": 41, "name": "Claqueta de Toma 2", "cat": "Acciones", "desc": "Repite tu ataque o la última Acción jugada en este turno.", "sealed": false}, {"n": 42, "name": "Cortina de Terciopelo", "cat": "Acciones", "desc": "Bloquea todo el daño que recibiría un héroe hasta tu próximo turno.", "sealed": false}, {"n": 43, "name": "Rollo de Repuesto", "cat": "Acciones", "desc": "Mira las 3 primeras cartas del Rollo y ordénalas a tu gusto.", "sealed": false}, {"n": 44, "name": "Bocina de Caricatura", "cat": "Acciones", "desc": "Causa 4 de daño a un Jefe (5 si está en Fase 2).", "sealed": false}, {"n": 45, "name": "Espejo de Camerino", "cat": "Acciones", "desc": "Refleja el próximo ataque de una criatura contra ella misma.", "sealed": false}, {"n": 46, "name": "Linterna de Emergencia", "cat": "Acciones", "desc": "Anula Apagón o Cine Mudo y causa 2 de daño a una criatura.", "sealed": false}, {"n": 47, "name": "Sellada 47 · No leas hasta el Rollo 2", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡EL PROYECTOR SE CALENTÓ! Toda criatura tiene +1 ♥. Cada héroe roba 1 Acción.", "sealed": true}, {"n": 48, "name": "Sellada 48 · Lee si alguien se vuelve Mancha", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡ERES UNA MANCHA! Juegas por la Tinta. Con 3 gotas vuelves a ser héroe.", "sealed": true}, {"n": 49, "name": "Sellada 49 · Lee al caer El Proyeccionista", "cat": "Selladas", "desc": "⚠️ Spoiler: ¡VICTORIA! Las luces se encienden... pero el dibujo continúa con ustedes adentro.", "sealed": true}, {"n": 50, "name": "Sellada 50 · Lee si la Tinta gana", "cat": "Selladas", "desc": "⚠️ Spoiler: ¿FIN? Un nuevo dibujo comienza protagonizado por ustedes.", "sealed": true}];
+const EXP_CARDS = [
+  {"id":"E01","img":"cards/exp_01.jpg","name":"Madame Tinta","cat":"Rollo Prohibido","sub":"Jefa Prohibida","desc":"6 ♥ × jugadores · 2 ✊ · FASE 2: Al final de cada turno, el héroe con menos gotas recibe 1 gota de Tinta 💧.","sealed":false},
+  {"id":"E02","img":"cards/exp_02.jpg","name":"Pincel Poseído","cat":"Rollo Prohibido","sub":"Criatura","desc":"3 ♥ · 1 ✊ · TRAZO NEGRO: Al entrar, todos los héroes reciben 1 gota de Tinta 💧.","sealed":false},
+  {"id":"E03","img":"cards/exp_03.jpg","name":"Bailarina de Sombra","cat":"Rollo Prohibido","sub":"Criatura","desc":"3 ♥ · 2 ✊ · VALS MALDITO: El primer ataque básico de cada turno falla contra ella.","sealed":false},
+  {"id":"E04","img":"cards/exp_04.jpg","name":"Gato de Tintero","cat":"Rollo Prohibido","sub":"Criatura","desc":"2 ♥ · 2 ✊ · SALPICADURA: Al derrotarlo, quien lo venció gana 1 gota de Tinta 💧.","sealed":false},
+  {"id":"E05","img":"cards/exp_05.jpg","name":"Acordeón Fúnebre","cat":"Rollo Prohibido","sub":"Criatura","desc":"4 ♥ · 1 ✊ · NOTA GRAVE: Mientras esté en escena, toda curación recupera 1 ♥ menos.","sealed":false},
+  {"id":"E06","img":"cards/exp_06.jpg","name":"Boletero Sin Cabeza","cat":"Rollo Prohibido","sub":"Criatura","desc":"4 ♥ · 2 ✊ · COBRO: Al entrar, cada héroe descarta 1 Acción o pierde 1 ♥.","sealed":false},
+  {"id":"E07","img":"cards/exp_07.jpg","name":"Fantasma de Celuloide","cat":"Rollo Prohibido","sub":"Criatura","desc":"3 ♥ · 2 ✊ · DESTELLO: Al inicio del turno, si sigue vivo, vuelve a tener 3 ♥.","sealed":false},
+  {"id":"E08","img":"cards/exp_08.jpg","name":"Rollo al Revés","cat":"Rollo Prohibido","sub":"Escena","desc":"En esta ronda los turnos se juegan en sentido contrario y las Criaturas atacan antes que los héroes.","sealed":false},
+  {"id":"E09","img":"cards/exp_09.jpg","name":"Lluvia de Tinta","cat":"Rollo Prohibido","sub":"Escena","desc":"Todos los héroes reciben 1 gota de Tinta 💧; después, cada uno roba 1 carta de Acción.","sealed":false},
+  {"id":"E10","img":"cards/exp_10.jpg","name":"Doble Función","cat":"Rollo Prohibido","sub":"Escena","desc":"Revela 2 cartas del Rollo en vez de 1. Todas las Acciones causan +1 daño en esta ronda.","sealed":false},
+  {"id":"E11","img":"cards/exp_11.jpg","name":"Censura de 1933","cat":"Rollo Prohibido","sub":"Escena","desc":"Nadie puede usar la habilidad de su Héroe en esta ronda; todos los ataques básicos causan +1 daño.","sealed":false},
+  {"id":"E12","img":"cards/exp_12.jpg","name":"Tinta Dorada","cat":"Rollo Prohibido","sub":"Acción","desc":"Quita 2 gotas de Tinta 💧 a un héroe y dale +2 de ataque en este turno.","sealed":false},
+  {"id":"E13","img":"cards/exp_13.jpg","name":"Carrete de Emergencia","cat":"Rollo Prohibido","sub":"Acción","desc":"Devuelve al mazo 2 cartas del descarte de Acciones, baraja y roba 2 cartas ahora.","sealed":false},
+  {"id":"E14","img":"cards/exp_14.jpg","name":"Reflector Cegador","cat":"Rollo Prohibido","sub":"Acción","desc":"Causa 2 de daño a Madame Tinta o a un Jefe y anula su Fase 2 hasta tu próximo turno.","sealed":false},
+  {"id":"E15","img":"cards/exp_15.jpg","name":"Paraguas Antitinta","cat":"Rollo Prohibido","sub":"Acción","desc":"Hasta tu próximo turno, ningún héroe puede recibir gotas de Tinta 💧.","sealed":false},
+  {"id":"E16","img":"cards/exp_16.jpg","name":"Salto de Escena","cat":"Rollo Prohibido","sub":"Acción","desc":"Descarta 1 Criatura del Escenario con 3 ♥ o menos y roba 1 carta de Acción.","sealed":false},
+  {"id":"E17","img":"cards/exp_17.jpg","name":"Aplauso de la Platea","cat":"Rollo Prohibido","sub":"Acción","desc":"Todos los héroes recuperan 1 ♥ y el héroe activo puede atacar 1 vez adicional.","sealed":false},
+  {"id":"E18","img":"cards/exp_18.jpg","name":"Sellada E18 · Lee al entrar Madame Tinta","cat":"Rollo Prohibido","sub":"Sellada Exp.","desc":"⚠️ Spoiler: ¡TELÓN DE TINTA! Cada vez que un héroe use su Habilidad Especial, Madame Tinta recupera 2 ♥.","sealed":true},
+  {"id":"E19","img":"cards/exp_19.jpg","name":"Sellada E19 · Lee al vencer a Madame Tinta","cat":"Rollo Prohibido","sub":"Sellada Exp.","desc":"⚠️ Spoiler: ¡ROLLO QUEMADO! Cerraron el archivo prohibido... pero en el piso queda una gota que aún late.","sealed":true}
+];
+const ALL_CARDS = [
+  ...CARDS.map(c=>({...c, id:String(c.n).padStart(2,'0'), img:`cards/card_${String(c.n).padStart(2,'0')}.jpg`, sub:c.cat})),
+  ...EXP_CARDS
+];
 let curCat = 'Todas';
 const revealed = new Set();
 
@@ -348,33 +440,31 @@ function openTab(id){
 }
 
 function renderFilters(){
-  const cats = ['Todas','Héroes','Jefes','Criaturas','Escenas','Acciones','Selladas'];
+  const cats = ['Todas','Héroes','Jefes','Criaturas','Escenas','Acciones','Selladas','Rollo Prohibido'];
   document.getElementById('catFilters').innerHTML = cats.map(c=>
-    `<button class="flt ${c===curCat?'active':''}" onclick="curCat='${c}';renderFilters();renderCards();">${c}</button>`
+    `<button class="flt ${c===curCat?'active':''}" onclick="curCat='${c}';renderFilters();renderCards();">${c==='Rollo Prohibido'?'🎞️ Rollo Prohibido (19)':c}</button>`
   ).join('');
 }
 
 function renderCards(){
-  const list = curCat==='Todas' ? CARDS : CARDS.filter(c=>c.cat===curCat);
+  const list = curCat==='Todas' ? ALL_CARDS : ALL_CARDS.filter(c=>c.cat===curCat);
   document.getElementById('cardGrid').innerHTML = list.map(c=>{
-    const isBlur = c.sealed && !revealed.has(c.n);
-    const num = String(c.n).padStart(2,'0');
-    return `<div class="c-item ${isBlur?'blur':''}" onclick="clickCard(${c.n})">
-      <img src="cards/card_${num}.jpg" loading="lazy" alt="${c.name}">
-      <div class="c-meta"><b>#${num} · ${c.name}</b><small>${isBlur?'🔒 Toca para revelar spoiler':c.cat}</small></div>
+    const isBlur = c.sealed && !revealed.has(c.id);
+    return `<div class="c-item ${isBlur?'blur':''}" onclick="clickCard('${c.id}')">
+      <img src="${c.img}" loading="lazy" alt="${c.name}">
+      <div class="c-meta"><b>#${c.id} · ${c.name}</b><small>${isBlur?'🔒 Toca para revelar spoiler':c.sub}</small></div>
     </div>`;
   }).join('');
 }
 
-function clickCard(n){
-  const c = CARDS.find(x=>x.n===n);
-  if(c.sealed && !revealed.has(n)){
-    revealed.add(n);
+function clickCard(id){
+  const c = ALL_CARDS.find(x=>x.id===id);
+  if(c.sealed && !revealed.has(id)){
+    revealed.add(id);
     renderCards();
   }
-  const num = String(n).padStart(2,'0');
-  document.getElementById('zoomImg').src = `cards/card_${num}.jpg`;
-  document.getElementById('zoomTitle').textContent = `#${num} · ${c.name} (${c.cat})`;
+  document.getElementById('zoomImg').src = c.img;
+  document.getElementById('zoomTitle').textContent = `#${c.id} · ${c.name} (${c.sub})`;
   document.getElementById('zoomDesc').textContent = c.desc;
   document.getElementById('zoomModal').classList.add('open');
 }
@@ -424,9 +514,9 @@ function renderPlayers(){
 
 // 3-step micro-onboarding
 const ONB = [
-  {t:'Paso 1 · Descarga en 1 clic (A4 o Carta)', b:'Elige el tamaño de hoja de tu país y descarga la baraja de 50 cartas (9 por hoja). Imprime siempre a Escala 100%.'},
-  {t:'Paso 2 · Aparta las 4 Cartas Selladas', b:'Al recortar, separa las cartas 47, 48, 49 y 50 boca abajo sin leerlas: contienen los giros secretos de la partida.'},
-  {t:'Paso 3 · ¡Juega hoy mismo!', b:'Usa el Kit de Mesa Maldito impreso o nuestro Marcador Digital de Mesa incluido aquí para llevar Vida ♥, Tinta 💧 y Rollos en 1 toque.'}
+  {t:'Paso 1 · Descarga en 1 clic (Color o B&N)', b:'Elige A4 o Carta para las 50 cartas base (o la Versión Económica B&N si quieres ahorrar tinta). Imprime siempre a Escala 100%.'},
+  {t:'Paso 2 · Descubre tus 3 Bonos + 4 Extras', b:'En tu acceso ya están incluidos el Kit Noche de Cine (máscaras y caja de palomitas), Expansión Rollo Prohibido (Madame Tinta) y Modo Solo y Pareja.'},
+  {t:'Paso 3 · ¡Juega hoy mismo!', b:'Aparta las Cartas Selladas boca abajo y usa el Kit de Mesa impreso o nuestro Marcador Digital de Mesa para llevar Vida ♥, Tinta 💧 y Rollos en 1 toque.'}
 ];
 let onbStep = 0;
 function showOnb(){
